@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useFormStatus } from "react";
 import { useEffect } from "react";
 import { DollarSign, Loader, Wand2 } from "lucide-react";
 import {
@@ -46,7 +46,7 @@ function SubmitButton() {
 
 export function PricingEngine() {
   const { toast } = useToast();
-  const [state, formAction] = useFormState(suggestPricingAction, {
+  const [state, formAction] = useActionState(suggestPricingAction, {
     data: null,
     error: null,
   });

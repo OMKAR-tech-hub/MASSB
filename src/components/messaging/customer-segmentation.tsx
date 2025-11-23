@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useFormStatus } from "react";
 import { useEffect } from "react";
 import { Users, Loader, Wand2, Lightbulb } from "lucide-react";
 import {
@@ -46,7 +46,7 @@ function SubmitButton() {
 
 export function CustomerSegmentation() {
   const { toast } = useToast();
-  const [state, formAction] = useFormState(suggestMessagingAction, {
+  const [state, formAction] = useActionState(suggestMessagingAction, {
     data: null,
     error: null,
   });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useFormStatus } from "react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Image as ImageIcon, MessageSquare, Loader, Wand2, Copy } from "lucide-react";
@@ -56,11 +56,11 @@ function SubmitButton({
 
 export function SocialPostGenerator() {
   const { toast } = useToast();
-  const [imageState, imageAction] = useFormState(generateSocialImageAction, {
+  const [imageState, imageAction] = useActionState(generateSocialImageAction, {
     data: null,
     error: null,
   });
-  const [textState, textAction] = useFormState(generateSocialTextAction, {
+  const [textState, textAction] = useActionState(generateSocialTextAction, {
     data: null,
     error: null,
   });

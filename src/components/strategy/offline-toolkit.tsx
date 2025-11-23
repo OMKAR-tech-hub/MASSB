@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useFormStatus } from "react";
 import { useEffect } from "react";
 import { FileText, Loader, Wand2 } from "lucide-react";
 import {
@@ -45,7 +45,7 @@ function SubmitButton() {
 
 export function OfflineToolkit() {
   const { toast } = useToast();
-  const [state, formAction] = useFormState(generateOfflineTextAction, {
+  const [state, formAction] = useActionState(generateOfflineTextAction, {
     data: null,
     error: null,
   });

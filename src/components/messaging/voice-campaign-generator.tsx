@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect, use } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useState, useRef, useEffect } from "react";
+import { useActionState, useFormStatus } from "react";
 import { Mic, Square, Loader, Wand2, BotMessageSquare } from "lucide-react";
 import {
   Card,
@@ -59,7 +59,7 @@ export function VoiceCampaignGenerator() {
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
 
-  const [state, formAction] = useFormState(generateVoiceCampaignAction, {
+  const [state, formAction] = useActionState(generateVoiceCampaignAction, {
     data: null,
     error: null,
   });

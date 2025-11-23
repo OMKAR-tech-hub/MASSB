@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useFormStatus } from "react";
 import { useEffect } from "react";
 import { Megaphone, Loader, Wand2 } from "lucide-react";
 
@@ -45,7 +45,7 @@ function SubmitButton() {
 
 export function OfferGenerator() {
   const { toast } = useToast();
-  const [state, formAction] = useFormState(generateOfferAction, {
+  const [state, formAction] = useActionState(generateOfferAction, {
     data: null,
     error: null,
   });
