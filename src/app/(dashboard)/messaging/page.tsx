@@ -1,6 +1,7 @@
 import { AppHeader } from "@/components/layout/app-header";
 import { CustomerSegmentation } from "@/components/messaging/customer-segmentation";
 import { VoiceCampaignGenerator } from "@/components/messaging/voice-campaign-generator";
+import { AutoReplyGenerator } from "@/components/messaging/auto-reply-generator";
 import { Separator } from "@/components/ui/separator";
 
 export default function MessagingPage() {
@@ -11,6 +12,8 @@ export default function MessagingPage() {
         <CustomerSegmentation />
         <Separator className="my-4" />
         <VoiceCampaignGenerator />
+        <Separator className="my-4" />
+        <AutoReplyGenerator />
       </main>
     </div>
   );

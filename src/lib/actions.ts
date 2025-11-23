@@ -7,6 +7,7 @@ import { suggestMessaging } from "@/ai/flows/suggest-messaging-for-customer-segm
 import { suggestCompetitivePricing } from "@/ai/flows/suggest-competitive-pricing";
 import { generateSocialPostImage } from "@/ai/flows/generate-social-post-image";
 import { generateSocialPostText } from "@/ai/flows/generate-social-post-text";
+import { generateAutoReply } from "@/ai/flows/generate-auto-reply";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 
@@ -188,4 +189,28 @@ export async function generateSocialTextAction(prevState: any, formData: FormDat
   } catch (error) {
     return { data: null, error: "Failed to generate messages. Please try again." };
   }
+}
+
+const autoReplySchema = z.object({
+    businessType: z.string(),
+    queryContext: z.string(),
+});
+
+export async function generateAutoReplyAction(prevState: any, formData: FormData) {
+    const validatedFields = autoReplySchema.safeParse({
+        businessType: formData.get("businessType"),
+        queryContext: formData.get("queryContext"),
+    });
+
+    if (!validatedFields.success) {
+        return { error: "Invalid fields." };
+    }
+
+    try {
+        const result = await generateAutoReply(validatedFields.data);
+        revalidatePath("/messaging");
+        return { data: result, error: null };
+    } catch (error) {
+        return { data: null, error: "Failed to generate auto-reply. Please try again." };
+    }
 }

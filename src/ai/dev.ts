@@ -10,3 +10,4 @@ import '@/ai/flows/suggest-customer-messaging.ts';
 import '@/ai/flows/convert-to-marketing-campaign.ts';
 import '@/ai/flows/generate-social-post-image.ts';
 import '@/ai/flows/generate-social-post-text.ts';
+import '@/ai/flows/generate-auto-reply.ts';
