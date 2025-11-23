@@ -8,6 +8,7 @@ import {
   MessageSquare,
   Lightbulb,
   Sparkles,
+  Share2,
 } from "lucide-react";
 
 import {
@@ -26,6 +27,7 @@ const menuItems = [
   { href: "/promotions", label: "Promotions", icon: Megaphone },
   { href: "/messaging", label: "Messaging", icon: MessageSquare },
   { href: "/strategy", label: "Strategy", icon: Lightbulb },
+  { href: "/social", label: "Social", icon: Share2 },
 ];
 
 export function AppSidebar() {

@@ -5,6 +5,8 @@ import { convertVoiceToMarketingText } from "@/ai/flows/voice-to-marketing-text"
 import { generateOfflineMarketingText } from "@/ai/flows/generate-offline-marketing-text";
 import { suggestMessaging } from "@/ai/flows/suggest-messaging-for-customer-segments";
 import { suggestCompetitivePricing } from "@/ai/flows/suggest-competitive-pricing";
+import { generateSocialPostImage } from "@/ai/flows/generate-social-post-image";
+import { generateSocialPostText } from "@/ai/flows/generate-social-post-text";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 
@@ -143,4 +145,47 @@ export async function suggestPricingAction(prevState: any, formData: FormData) {
     } catch (error) {
         return { data: null, error: "Failed to suggest price. Please try again." };
     }
+}
+
+const socialPostSchema = z.object({
+  details: z.string().min(1, { message: "Details cannot be empty." }),
+  platform: z.string(),
+});
+
+export async function generateSocialImageAction(prevState: any, formData: FormData) {
+  const validatedFields = socialPostSchema.safeParse({
+    details: formData.get("details"),
+    platform: formData.get("platform"),
+  });
+
+  if (!validatedFields.success) {
+    return { error: "Please enter some details for your post." };
+  }
+
+  try {
+    const result = await generateSocialPostImage(validatedFields.data);
+    revalidatePath("/social");
+    return { data: result, error: null };
+  } catch (error) {
+    return { data: null, error: "Failed to generate image. Please try again." };
+  }
+}
+
+export async function generateSocialTextAction(prevState: any, formData: FormData) {
+  const validatedFields = socialPostSchema.safeParse({
+    details: formData.get("details"),
+    platform: formData.get("platform"),
+  });
+
+  if (!validatedFields.success) {
+    return { error: "Please enter some details for your post." };
+  }
+
+  try {
+    const result = await generateSocialPostText(validatedFields.data);
+    revalidatePath("/social");
+    return { data: result, error: null };
+  } catch (error) {
+    return { data: null, error: "Failed to generate messages. Please try again." };
+  }
 }
