@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useFormStatus } from "react";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Image as ImageIcon, MessageSquare, Loader, Wand2, Copy } from "lucide-react";

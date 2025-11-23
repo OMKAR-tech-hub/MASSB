@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { useActionState, useFormStatus } from "react";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Mic, Square, Loader, Wand2, BotMessageSquare } from "lucide-react";
 import {
   Card,
