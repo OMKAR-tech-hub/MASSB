@@ -1,0 +1,128 @@
+"use client";
+
+import { useFormState, useFormStatus } from "react-dom";
+import { useEffect } from "react";
+import { Megaphone, Loader, Wand2 } from "lucide-react";
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import { generateOfferAction } from "@/lib/actions";
+import { businessTypes, seasons } from "@/lib/types";
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" disabled={pending}>
+      {pending ? (
+        <>
+          <Loader className="mr-2 h-4 w-4 animate-spin" /> Generating
+        </>
+      ) : (
+        <>
+          <Wand2 className="mr-2 h-4 w-4" />
+          Generate Offer
+        </>
+      )}
+    </Button>
+  );
+}
+
+export function OfferGenerator() {
+  const { toast } = useToast();
+  const [state, formAction] = useFormState(generateOfferAction, {
+    data: null,
+    error: null,
+  });
+
+  useEffect(() => {
+    if (state.error) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: state.error,
+      });
+    }
+  }, [state, toast]);
+
+  return (
+    <Card>
+      <form action={formAction}>
+        <CardHeader>
+          <CardTitle>AI Offer Generator</CardTitle>
+          <CardDescription>
+            Create compelling offers tailored to your business and the current
+            season.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="businessType">Business Type</Label>
+              <Select name="businessType" defaultValue={businessTypes[0]}>
+                <SelectTrigger id="businessType">
+                  <SelectValue placeholder="Select a type" />
+                </SelectTrigger>
+                <SelectContent>
+                  {businessTypes.map((type) => (
+                    <SelectItem key={type} value={type}>
+                      {type.charAt(0).toUpperCase() + type.slice(1)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="season">Season</Label>
+              <Select name="season" defaultValue={seasons[0]}>
+                <SelectTrigger id="season">
+                  <SelectValue placeholder="Select a season" />
+                </SelectTrigger>
+                <SelectContent>
+                  {seasons.map((season) => (
+                    <SelectItem key={season} value={season}>
+                      {season}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          {state.data?.offer && (
+            <div className="rounded-lg border bg-secondary/50 p-4">
+                <div className="flex items-start gap-4">
+                    <div className="bg-accent rounded-full p-2">
+                        <Megaphone className="h-5 w-5 text-accent-foreground"/>
+                    </div>
+                    <div>
+                        <p className="font-semibold text-foreground">
+                        Your AI-Generated Offer:
+                        </p>
+                        <p className="text-muted-foreground">{state.data.offer}</p>
+                    </div>
+                </div>
+            </div>
+          )}
+        </CardContent>
+        <CardFooter>
+          <SubmitButton />
+        </CardFooter>
+      </form>
+    </Card>
+  );
+}

@@ -1,5 +1,5 @@
-# Firebase Studio
+# LocalSpark
 
-This is a NextJS starter in Firebase Studio.
+This is a Next.js application for LocalSpark, an AI-powered marketing tool for local businesses.
 
-To get started, take a look at src/app/page.tsx.
+To get started, run `npm install` and then `npm run dev`.

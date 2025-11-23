@@ -1,1 +1,10 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/generate-marketing-offers.ts';
+import '@/ai/flows/generate-offline-marketing-text.ts';
+import '@/ai/flows/suggest-competitive-pricing.ts';
+import '@/ai/flows/suggest-messaging-for-customer-segments.ts';
+import '@/ai/flows/voice-to-marketing-text.ts';
+import '@/ai/flows/suggest-customer-messaging.ts';
+import '@/ai/flows/convert-to-marketing-campaign.ts';
