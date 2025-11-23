@@ -28,21 +28,6 @@ const GenerateOfflineMarketingTextOutputSchema = z.object({
 });
 export type GenerateOfflineMarketingTextOutput = z.infer<typeof GenerateOfflineMarketingTextOutputSchema>;
 
-const checkTextFitsFormat = ai.defineTool({
-    name: 'checkTextFitsFormat',
-    description: 'Checks if the given marketing text fits the specified format.',
-    inputSchema: z.object({
-      text: z.string().describe('The marketing text to check.'),
-      format: z.string().describe('The format of the marketing material.'),
-    }),
-    outputSchema: z.boolean().describe('Whether the text fits the format.'),
-  },
-  async (input) => {
-    // TODO: Implement the logic to check if the text fits the format. This is a placeholder.
-    // Assuming a simple length check for demonstration purposes.
-    const maxLength = input.format === 'flyer' ? 100 : input.format === 'poster' ? 200 : 150;
-    return input.text.length <= maxLength;
-  });
 
 export async function generateOfflineMarketingText(
   input: GenerateOfflineMarketingTextInput
@@ -54,15 +39,12 @@ const prompt = ai.definePrompt({
   name: 'generateOfflineMarketingTextPrompt',
   input: {schema: GenerateOfflineMarketingTextInputSchema},
   output: {schema: GenerateOfflineMarketingTextOutputSchema},
-  tools: [checkTextFitsFormat],
   prompt: `You are a marketing expert specializing in creating engaging text for offline marketing materials.
 
   Generate marketing text for a {{format}} for a {{businessType}} business during the {{season}} season.
   The offer details are: {{offerDetails}}.
 
   Ensure the generated text is concise and fits well within the constraints of the specified format.
-  Before returning the text, use the 'checkTextFitsFormat' tool to verify that the generated text fits the {{format}} format.
-  If the tool returns false, revise the text to fit within the format. Do not return text unless it fits the format.
   The text MUST be appropriate for offline marketing materials.
 
   Output the final marketing text.

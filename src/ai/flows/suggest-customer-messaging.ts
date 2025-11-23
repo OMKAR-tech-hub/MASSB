@@ -40,29 +40,8 @@ New Customers: {{{newCustomerCount}}}
 Repeat Customers: {{{repeatCustomerCount}}}
 Lost Customers: {{{lostCustomerCount}}}
 
-New Customer Messages (focused on introduction and initial offers):\n{{
-  "newCustomerMessages": [
-    "Welcome to our business! Enjoy 10% off your first purchase.",
-    "New Customer Exclusive: Try our service for free this month!",
-    "Join our community and stay updated on our exclusive offers!"
-  ]
-}}
-
-Repeat Customer Messages (focused on loyalty and exclusive deals):\n{{
-  "repeatCustomerMessages": [
-    "Thank you for being a loyal customer! Here's a special discount just for you.",
-    "Exclusive Deal: As a valued customer, enjoy early access to our new products!",
-    "We appreciate your business! Get a free gift with your next purchase."
-  ]
-}}
-
-Lost Customer Messages (focused on re-engagement and win-back offers):\n{{
-  "lostCustomerMessages": [
-    "We miss you! Come back and receive a special discount on your next visit.",
-    "We want you back! Enjoy a complimentary upgrade on your next service.",
-    "It's been a while! Here's an exclusive offer to welcome you back."
-  ]
-}}`,
+Generate creative and relevant messages for each segment based on the provided data.
+`,
 });
 
 const suggestCustomerMessagingFlow = ai.defineFlow(

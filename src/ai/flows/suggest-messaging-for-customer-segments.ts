@@ -33,27 +33,18 @@ const suggestMessagingPrompt = ai.definePrompt({
   name: 'suggestMessagingPrompt',
   input: {schema: CustomerSegmentsInputSchema},
   output: {schema: MessagingSuggestionsOutputSchema},
-  prompt: `You are a marketing expert specializing in customer segmentation. Given the following information about a business, suggest marketing messages tailored to new, repeat, and lost customer segments.
+  prompt: `You are a marketing expert specializing in customer segmentation. Given the following information about a business, suggest one marketing message for each of the new, repeat, and lost customer segments.
 
 Business Type: {{{businessType}}}
 New Customers: {{{newCustomerCount}}}
 Repeat Customers: {{{repeatCustomerCount}}}
 Lost Customers: {{{lostCustomerCount}}}
 
-New Customer Messages (focused on introduction and initial offers):
-{{#each newCustomerMessages}}
-- {{{this}}}
-{{/each}}
-
-Repeat Customer Messages (focused on loyalty and exclusive deals):
-{{#each repeatCustomerMessages}}
-- {{{this}}}
-{{/each}}
-
-Lost Customer Messages (focused on re-engagement and win-back offers):
-{{#each lostCustomerMessages}}
-- {{{this}}}
-{{/each}}`,
+Generate one message for each category based on the business type and customer counts.
+- New Customer Message (focused on introduction and initial offers):
+- Repeat Customer Message (focused on loyalty and exclusive deals):
+- Lost Customer Message (focused on re-engagement and win-back offers):
+`,
 });
 
 const suggestMessagingFlow = ai.defineFlow(
