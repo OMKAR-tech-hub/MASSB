@@ -1,7 +1,7 @@
 "use client";
 
 import { TrendingUp } from "lucide-react";
-import { Line, LineChart, CartesianGrid, XAxis, Tooltip } from "recharts";
+import { Bar, BarChart, CartesianGrid, XAxis, Tooltip } from "recharts";
 import {
   Card,
   CardContent,
@@ -24,7 +24,7 @@ export function TrendsChart() {
       </CardHeader>
       <CardContent>
         <ChartContainer config={marketTrendsConfig} className="min-h-[200px] w-full">
-          <LineChart
+          <BarChart
             accessibilityLayer
             data={marketTrendsData}
             margin={{
@@ -41,21 +41,17 @@ export function TrendsChart() {
               tickFormatter={(value) => value.slice(0, 3)}
             />
              <Tooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
-            <Line
+            <Bar
               dataKey="Foot Traffic"
-              type="monotone"
-              stroke="var(--color-Foot Traffic)"
-              strokeWidth={2}
-              dot={false}
+              fill="var(--color-Foot Traffic)"
+              radius={4}
             />
-            <Line
+            <Bar
               dataKey="Avg. Spend"
-              type="monotone"
-              stroke="var(--color-Avg. Spend)"
-              strokeWidth={2}
-              dot={false}
+              fill="var(--color-Avg. Spend)"
+              radius={4}
             />
-          </LineChart>
+          </BarChart>
         </ChartContainer>
       </CardContent>
     </Card>
